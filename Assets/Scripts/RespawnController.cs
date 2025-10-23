@@ -1,18 +1,23 @@
 using UnityEngine;
+using Unity.Cinemachine;
 
 public class RespawnManager : MonoBehaviour
 {
     [SerializeField] private Transform respawnPoint; // posição de respawn
     [SerializeField] private GameObject playerPrefab; // prefab do player
-    [SerializeField] private Camera mainCamera; 
+    [SerializeField] private GameObject CinemachineGameObject;
     [SerializeField] public EnemyManager enemyManager;
     private GameObject playerInstance;
 
-    [SerializeField] private float cameraSize = 50f;
 
     void Start()
     {
         // Instancia o player na posição de respawn no começo
+        RespawnPlayer();
+    }
+
+    void OnEnable()
+    {
         RespawnPlayer();
     }
 
@@ -27,15 +32,10 @@ public class RespawnManager : MonoBehaviour
         playerInstance = Instantiate(playerPrefab, respawnPoint.position, Quaternion.identity);
 
         // Atualiza a câmerar para seguir o novo player
-        if (mainCamera != null) 
+        if (CinemachineGameObject  != null) 
         {
-            CameraFollow cameraFollow = mainCamera.GetComponent<CameraFollow>();
-            if (cameraFollow != null)
-            {
-                cameraFollow.SetSize(cameraSize);
-                cameraFollow.SetTarget(playerInstance.transform);
-            }
-        
+            CinemachineCamera virtualCamera = CinemachineGameObject.GetComponent<CinemachineCamera>();
+            virtualCamera.Follow = playerInstance.transform;
 
         }
        // Avisa o EnemyManager
@@ -52,6 +52,8 @@ public class RespawnManager : MonoBehaviour
         {
             enemyManager.OnPlayerDied();
         }
-        RespawnPlayer();
+        SceneController sceneController = GetComponent<SceneController>();
+        Destroy(gameObject);
+        sceneController.LoadDeadScene();
     }
 }

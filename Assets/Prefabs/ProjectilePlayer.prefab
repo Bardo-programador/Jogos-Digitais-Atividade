@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 2976313105455594952}
   - component: {fileID: 4003138508715189611}
   - component: {fileID: 6360400176515458047}
-  - component: {fileID: 4164318327611037595}
+  - component: {fileID: -2805825548381469283}
   m_Layer: 0
-  m_Name: Projectile 1
+  m_Name: ProjectilePlayer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -98,7 +98,7 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 3.262944, y: 0}
   m_Radius: 1.0729439
---- !u!114 &4164318327611037595
+--- !u!114 &-2805825548381469283
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -107,10 +107,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 4107325078152260139}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 440adf5b200ab43ea93af4a9a164d0f6, type: 3}
+  m_Script: {fileID: 11500000, guid: 19b60201b77df24ebbc80b0289dc5da6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  speed: 20
+  speed: 50
   lifetime: 2
 --- !u!1 &7290215622750588410
 GameObject:

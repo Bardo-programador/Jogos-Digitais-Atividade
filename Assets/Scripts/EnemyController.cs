@@ -19,6 +19,9 @@ public class EnemyController : MonoBehaviour
     public float shootingAngleThreshold = 5f; // ângulo máximo para considerar alinhado (em graus)
     public float shootingDistance = 40f;  // só atira dentro dessa distância
     private float nextFireTime = 0f;
+    
+    [Header("Recompensa")]
+    [SerializeField] private int points = 0;
 
     void Start()
     {
@@ -68,26 +71,27 @@ public class EnemyController : MonoBehaviour
     Vector2 headForward = shootPoint.up; // direção que a cabeça aponta
 
     float angle = Vector2.Angle(headForward, directionToPlayer);
+    // Debug.Log($"Angle to player: {angle}, Threshold: {shootingAngleThreshold}");
     if (angle > shootingAngleThreshold) return; // não está alinhado
-    Debug.Log("Inimigo disparou");
     // Instancia projétil
     Quaternion rotation = shootPoint.rotation * Quaternion.Euler(0, 0, 90f);
 
     GameObject projectile = Instantiate(projectilePrefab, shootPoint.position, rotation);
-    Projectile p = projectile.GetComponent<Projectile>();
+    EnemyProjectileController p = projectile.GetComponent<EnemyProjectileController>();
             
 
     p.Launch(shootPoint.up);  // direção baseada na frente do player
 
-    Debug.Log("Inimigo disparou");
+
        // Atualiza cooldown
     nextFireTime = Time.time + fireCooldown;
+    Debug.Log("Inimigo Disparou");
     }
 
     public void Die()
 {
     EnemyManager manager = FindFirstObjectByType<EnemyManager>();
-    if (manager != null)
+     if (manager != null)
     {
         manager.OnEnemyKilled(gameObject);
     }
@@ -99,5 +103,9 @@ public class EnemyController : MonoBehaviour
 
     public void SetTarget(Transform new_target){
         target = new_target;
+    }
+
+    public int getEnemyPoints(){
+        return points;
     }
 }

@@ -41,8 +41,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8495831090562899692}
   - component: {fileID: 8687819206064118630}
-  - component: {fileID: 9072160437681612660}
   - component: {fileID: 8868228457916235108}
+  - component: {fileID: 7753636009332243923}
   m_Layer: 6
   m_Name: Enemy
   m_TagString: Enemy
@@ -103,26 +103,6 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 3.1908975}
   m_Radius: 6.073608
---- !u!114 &9072160437681612660
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6198039808949540531}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c2cc7720139119079a7e97b4f19a39b7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  moveSpeed: 3
-  rotationSpeed: 200
-  projectilePrefab: {fileID: 4107325078152260139, guid: 84c77e329ba825e49919755038463194, type: 3}
-  shootPoint: {fileID: 3256478778783170221}
-  projectileSpeed: 10
-  fireCooldown: 2
-  shootingAngleThreshold: 5
-  shootingDistance: 70
 --- !u!50 &8868228457916235108
 Rigidbody2D:
   serializedVersion: 5
@@ -135,7 +115,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 0.5
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1
@@ -150,6 +130,27 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &7753636009332243923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6198039808949540531}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2cc7720139119079a7e97b4f19a39b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyController
+  moveSpeed: 15
+  rotationSpeed: 500
+  projectilePrefab: {fileID: 4107325078152260139, guid: f458d846b2605dd6a896645939666d88, type: 3}
+  shootPoint: {fileID: 3256478778783170221}
+  projectileSpeed: 20
+  fireCooldown: 2
+  shootingAngleThreshold: 30
+  shootingDistance: 70
+  points: 200
 --- !u!1 &8928382030125664406
 GameObject:
   m_ObjectHideFlags: 0

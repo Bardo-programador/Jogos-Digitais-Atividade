@@ -52,9 +52,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fd9eed20089077cb8b612a90d5f5a1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  acceleration: 5
-  maxSpeed: 10
-  rotationSpeed: 200
+  acceleration: 15
+  maxSpeed: 70
+  rotationSpeed: 150
   drag: 0.1
   projectilePrefab: {fileID: 4107325078152260139, guid: 84c77e329ba825e49919755038463194, type: 3}
   shootPoint: {fileID: 6099308012385353287}

@@ -88,7 +88,7 @@ public class PlayerController : MonoBehaviour
             Quaternion rotation = shootPoint.rotation * Quaternion.Euler(0, 0, 90f);
 
             GameObject projectile = Instantiate(projectilePrefab, shootPoint.position, rotation);
-            Projectile p = projectile.GetComponent<Projectile>();
+            PlayerProjectileController p = projectile.GetComponent<PlayerProjectileController>();
             
 
             p.Launch(shootPoint.up);  // direção baseada na frente do player
